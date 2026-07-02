@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doughin' — How You Doughin'?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F7EDE0;
+    --cream-alt: #EFE1CB;
+    --paper: #FBF5EC;
+    --choc: #3D1F0F;
+    --choc-soft: #5C3419;
+    --drip: #6B3419;
+    --gold: #C4922E;
+    --gold-soft: #DDB05C;
+    --blush: #F0C9A0;
+    --green: #4C7A4F;
+    --line: rgba(61,31,15,0.16);
+    --max-w: 1140px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--cream); color: var(--choc);
+    font-family:'DM Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 28px;}
+  img{max-width:100%; display:block;}
+  .mono{font-family:'Space Mono', monospace;}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-bar{
+    background: var(--choc); color: var(--cream);
+    overflow:hidden; white-space:nowrap; padding: 9px 0;
+  }
+  .marquee-track{ display:inline-block; animation: scroll-left 30s linear infinite; }
+  .marquee-track span{ display:inline-block; padding: 0 26px; font-family:'Space Mono', monospace; font-size:0.74rem; font-weight:700; letter-spacing:0.02em; color: var(--gold-soft); }
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background: rgba(247,237,224,0.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{ max-width:var(--max-w); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .logo-word{ font-family:'Fraunces', serif; font-weight:800; font-size:1.5rem; letter-spacing:-0.01em; color:var(--choc); }
+  .logo-word .dot{ color:var(--gold); }
+  .nav-links{ display:flex; gap:30px; align-items:center; font-size:0.94rem; font-weight:500; }
+  .nav-links a:not(.nav-cta){ opacity:0.8; transition:opacity .2s; }
+  .nav-links a:not(.nav-cta):hover{ opacity:1; }
+  .nav-cta{
+    background: var(--green); color: var(--cream) !important;
+    padding: 10px 20px; border-radius:100px; font-weight:600; font-size:0.88rem;
+    display:flex; align-items:center; gap:7px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); box-shadow: 0 8px 18px rgba(76,122,79,0.3); }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; }
+  @media (max-width:780px){
+    .nav-links{
+      position:fixed; top:96px; left:0; right:0; bottom:0; background:var(--cream);
+      flex-direction:column; padding:40px 28px; gap:26px; font-size:1.2rem;
+      transform:translateX(100%); transition:transform .3s ease; z-index:40;
+    }
+    .nav-links.open{ transform:translateX(0); }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 84px 0 50px; text-align:center; }
+  .eyebrow{
+    font-family:'Space Mono', monospace; font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase;
+    color: var(--drip); margin-bottom: 22px; display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before, .eyebrow::after{ content:''; width:22px; height:1px; background:var(--gold); }
+  h1.hero-title{
+    font-family:'Fraunces', serif; font-weight:700; font-style:italic;
+    font-size: clamp(2.6rem, 7.6vw, 5.8rem); line-height:0.98; letter-spacing:-0.02em; color:var(--choc);
+  }
+  .hero-sub{ max-width:480px; margin:26px auto 0; font-size:1.06rem; line-height:1.6; color:var(--choc-soft); }
+  .hero-actions{ display:flex; gap:16px; justify-content:center; margin-top:36px; flex-wrap:wrap; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:15px 30px; border-radius:100px; font-weight:600; font-size:0.96rem; transition: transform .2s ease, box-shadow .2s ease; border:1.5px solid transparent; }
+  .btn-primary{ background:var(--choc); color:var(--cream); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(61,31,15,0.25); }
+  .btn-outline{ border-color:var(--choc); color:var(--choc); }
+  .btn-outline:hover{ background:var(--choc); color:var(--cream); transform:translateY(-2px); }
+
+  /* trust strip */
+  .trust-strip{
+    display:flex; justify-content:center; gap: clamp(26px,7vw,70px); flex-wrap:wrap;
+    padding: 46px 0 0;
+  }
+  .trust{ text-align:center; }
+  .trust-num{ font-family:'Fraunces', serif; font-weight:800; font-size:1.9rem; color:var(--choc); display:flex; align-items:center; gap:5px; justify-content:center; }
+  .trust-num .star{ color: var(--gold); font-size:1.3rem; }
+  .trust-label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--choc-soft); margin-top:3px; }
+
+  .drip-divider{ width:100%; height:44px; display:block; margin-top:60px; }
+  .drip-divider path{ fill: var(--choc); }
+  .drip-divider.flip{ transform:scaleY(-1); }
+
+  /* ---------- SECTION HEAD ---------- */
+  .menu-section{ padding:74px 0; }
+  .menu-section.alt{ background: var(--cream-alt); }
+  .section-head{ text-align:center; margin-bottom:50px; }
+  .section-head .kicker{ font-family:'Space Mono', monospace; font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .section-head h2{ font-family:'Fraunces', serif; font-weight:700; font-size: clamp(2.1rem,5vw,3.2rem); margin-top:8px; color:var(--choc); }
+  .section-head p{ margin-top:14px; color:var(--choc-soft); font-size:1rem; max-width:460px; margin-left:auto; margin-right:auto; }
+
+  /* ---------- TICKET CARDS ---------- */
+  .ticket{ background:var(--paper); border:1.5px solid var(--choc); border-radius:18px; padding:32px 28px 28px; position:relative; }
+  .ticket::before, .ticket::after{ content:''; position:absolute; width:14px; height:14px; border-radius:50%; background:var(--cream-alt); border:1.5px solid var(--choc); top:-8px; }
+  .menu-section.alt .ticket::before, .menu-section.alt .ticket::after{ background:var(--cream); }
+  .ticket::before{ left:26px; } .ticket::after{ right:26px; }
+  .ticket-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:4px; }
+  .ticket-title{ font-family:'Fraunces', serif; font-weight:700; font-size:1.28rem; }
+  .ticket-meta{ font-family:'Space Mono', monospace; font-size:0.75rem; color:var(--drip); margin-bottom:18px; letter-spacing:0.02em; }
+  .item-row{ display:flex; align-items:baseline; gap:10px; padding:11px 0; border-bottom:1px dashed var(--line); }
+  .item-row:last-child{ border-bottom:none; }
+  .item-name{ font-weight:600; font-size:0.97rem; white-space:nowrap; }
+  .item-leader{ flex:1; border-bottom:1px dotted var(--line); transform:translateY(-3px); }
+  .item-price{ font-family:'Space Mono', monospace; font-weight:700; font-size:0.94rem; color:var(--choc); white-space:nowrap; }
+
+  .tickets-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
+
+  .tag{ font-family:'Space Mono', monospace; font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; padding:4px 10px; border-radius:100px; white-space:nowrap; }
+  .tag-best{ background: var(--gold); color:var(--choc); }
+  .tag-low{ background: rgba(107,52,25,0.12); color: var(--drip); border:1px solid rgba(107,52,25,0.3); }
+
+  /* ---------- BESTSELLERS ---------- */
+  .best-section{ padding: 78px 0; background: var(--choc); color: var(--cream); position:relative; }
+  .best-section .section-head .kicker{ color: var(--gold-soft); }
+  .best-section .section-head h2{ color: var(--cream); }
+  .best-section .section-head p{ color: var(--blush); }
+  .best-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:22px; }
+  .best-card{ background: rgba(247,237,224,0.06); border:1px solid rgba(247,237,224,0.16); border-radius:16px; padding:26px; transition: transform .2s ease, background .2s ease; }
+  .best-card:hover{ transform: translateY(-5px); background: rgba(247,237,224,0.1); }
+  .best-icon{ width:56px; height:56px; border-radius:50%; background: var(--gold); display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  .best-card h3{ font-family:'Fraunces', serif; font-weight:700; font-size:1.2rem; margin-bottom:6px; }
+  .best-card p{ font-size:0.88rem; color: rgba(247,237,224,0.65); line-height:1.5; margin-bottom:14px; }
+  .best-meta{ display:flex; align-items:center; justify-content:space-between; font-family:'Space Mono', monospace; font-size:0.8rem; }
+  .best-meta .price{ font-weight:700; color:var(--gold-soft); }
+  .best-meta .orders{ color: rgba(247,237,224,0.5); font-size:0.72rem; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .reviews{ padding: 80px 0; }
+  .review-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
+  .review-card{ background: var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .review-stars{ color: var(--gold); font-size:0.95rem; margin-bottom:14px; letter-spacing:2px; }
+  .review-quote{ font-family:'Fraunces', serif; font-style:italic; font-size:1.08rem; line-height:1.5; color:var(--choc); margin-bottom:18px; }
+  .review-who{ font-family:'Space Mono', monospace; font-size:0.76rem; color:var(--choc-soft); display:flex; align-items:center; gap:8px; }
+  .review-avatar{ width:30px; height:30px; border-radius:50%; background: var(--blush); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; font-size:0.85rem; color:var(--choc); }
+
+  /* ---------- DIP BAR ---------- */
+  .dip-bar{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:10px; }
+  .dip-chip{ font-family:'Space Mono', monospace; font-size:0.84rem; font-weight:700; padding:12px 22px; border-radius:100px; background:var(--choc); color:var(--cream); display:flex; align-items:center; gap:8px; }
+  .dip-chip .dot{ width:7px; height:7px; border-radius:50%; background:var(--gold-soft); }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{ padding: 78px 0; background: var(--cream-alt); }
+  .how-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:30px; margin-top:10px; }
+  .how-step{ text-align:center; padding: 10px; }
+  .how-num{ font-family:'Fraunces', serif; font-weight:800; font-style:italic; font-size:2.6rem; color: var(--gold); margin-bottom:10px; }
+  .how-step h3{ font-family:'Fraunces', serif; font-weight:700; font-size:1.1rem; margin-bottom:8px; }
+  .how-step p{ font-size:0.9rem; color:var(--choc-soft); line-height:1.5; max-width:240px; margin:0 auto; }
+
+  /* ---------- ORDER CTA ---------- */
+  .order-cta{ padding:100px 0 90px; text-align:center; background:var(--choc); color:var(--cream); position:relative; }
+  .order-cta h2{ font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size: clamp(2rem,6vw,3.8rem); margin-bottom:20px; }
+  .order-cta p{ color:var(--blush); max-width:440px; margin:0 auto 36px; line-height:1.6; }
+  .order-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .order-cta .btn-primary{ background:var(--cream); color:var(--choc); }
+  .order-cta .btn-primary:hover{ background:var(--gold-soft); }
+  .order-cta .btn-outline{ border-color:var(--cream); color:var(--cream); }
+  .order-cta .btn-outline:hover{ background:var(--cream); color:var(--choc); }
+
+  footer{ background:var(--choc); color:var(--blush); padding:30px 0 100px; text-align:center; font-size:0.85rem; border-top:1px solid rgba(247,237,224,0.15); }
+  footer .foot-logo{ font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.1rem; color:var(--cream); margin-bottom:8px; }
+
+  /* ---------- FLOATING WHATSAPP CTA ---------- */
+  .float-cta{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    background: var(--green); color:var(--cream);
+    display:flex; align-items:center; gap:9px;
+    padding: 14px 20px; border-radius:100px; font-weight:600; font-size:0.9rem;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    transition: transform .2s ease;
+  }
+  .float-cta:hover{ transform:translateY(-3px); }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .marquee-track{ animation:none; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee-bar">
+  <div class="marquee-track mono" id="marqueeTrack"></div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo-word">Doughin<span class="dot">'</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#pookies">Pookies</a>
+      <a href="#baddies">Baddies</a>
+      <a href="#bombs">Chewy Bombs</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#order" class="nav-cta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.3 7.6 9 7c-.1-.5-.3-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C4 14.8 3.6 13.4 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z"/></svg>
+        Order Now
+      </a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3D1F0F" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <span class="eyebrow">Dessert Shop · Delivering Across Pakistan</span>
+    <h1 class="hero-title">How you<br>Doughin'?</h1>
+    <p class="hero-sub">Stuffed cookies, gooey baddie bars, and chewy dessert bombs — made with love, meant to indulge.</p>
+    <div class="hero-actions">
+      <a href="#pookies" class="btn btn-primary">See the Menu</a>
+      <a href="#order" class="btn btn-outline">Order on WhatsApp</a>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust"><div class="trust-num"><span class="star">★</span>4.9</div><div class="trust-label">Rating</div></div>
+      <div class="trust"><div class="trust-num">8K+</div><div class="trust-label">Orders Delivered</div></div>
+      <div class="trust"><div class="trust-num">12</div><div class="trust-label">Cities Reached</div></div>
+      <div class="trust"><div class="trust-num">40min</div><div class="trust-label">Avg Prep Time</div></div>
+    </div>
+
+    <svg class="drip-divider" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,0 L1200,0 L1200,20 C1150,20 1140,45 1100,45 C1060,45 1055,15 1015,15 C975,15 965,50 925,50 C885,50 880,10 840,10 C800,10 795,38 755,38 C715,38 710,18 670,18 C630,18 622,48 582,48 C542,48 538,12 498,12 C458,12 452,42 412,42 C372,42 368,20 328,20 C288,20 280,46 240,46 C200,46 196,15 156,15 C116,15 110,40 70,40 C40,40 20,25 0,20 Z"></path>
+    </svg>
+  </section>
+
+  <!-- POOKIES -->
+  <section class="menu-section" id="pookies">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Line 01</span>
+        <h2>Pookies</h2>
+        <p>Stuffed cookie bites and fries, all three signature flavors, served with your choice of dip.</p>
+      </div>
+      <div class="tickets-grid">
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Pookie Bites</div></div>
+          <div class="ticket-meta">150g · All 3 Flavors · 1 Dip Sauce</div>
+          <div class="item-row"><span class="item-name">Pookie Bites 150g</span><span class="item-leader"></span><span class="item-price">Rs 1200</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Pookie Bites</div><span class="tag tag-best">Bestseller</span></div>
+          <div class="ticket-meta">250g · All 3 Flavors · 2 Dip Sauces</div>
+          <div class="item-row"><span class="item-name">Pookie Bites 250g</span><span class="item-leader"></span><span class="item-price">Rs 1800</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Pookie Fries</div></div>
+          <div class="ticket-meta">250g · All 3 Flavors · 2 Dip Sauces</div>
+          <div class="item-row"><span class="item-name">Pookie Fries 250g</span><span class="item-leader"></span><span class="item-price">Rs 2000</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Assorted Pookies</div></div>
+          <div class="ticket-meta">Bites &amp; Fries · 250g · 2 Dip Sauces</div>
+          <div class="item-row"><span class="item-name">Assorted 250g</span><span class="item-leader"></span><span class="item-price">Rs 2000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BADDIES -->
+  <section class="menu-section alt" id="baddies">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Line 02</span>
+        <h2>Baddies</h2>
+        <p>Thick-cut brownie, blondie and snowie bars — full size or bite-size, solo or assorted.</p>
+      </div>
+      <div class="tickets-grid">
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Full Size Baddies</div></div>
+          <div class="ticket-meta">4 or 9 pieces</div>
+          <div class="item-row"><span class="item-name">Brownie · 4 pcs</span><span class="item-leader"></span><span class="item-price">Rs 1050</span></div>
+          <div class="item-row"><span class="item-name">Brownie · 9 pcs</span><span class="item-leader"></span><span class="item-price">Rs 1800</span></div>
+          <div class="item-row"><span class="item-name">Blondie · 4 pcs</span><span class="item-leader"></span><span class="item-price">Rs 1050</span></div>
+          <div class="item-row"><span class="item-name">Blondie · 9 pcs</span><span class="item-leader"></span><span class="item-price">Rs 1800</span></div>
+          <div class="item-row"><span class="item-name">Snowie · 4 pcs</span><span class="item-leader"></span><span class="item-price">Rs 1200</span></div>
+          <div class="item-row"><span class="item-name">Snowie · 9 pcs</span><span class="item-leader"></span><span class="item-price">Rs 2000</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Baddie Bites</div><span class="tag tag-low">Selling Fast</span></div>
+          <div class="ticket-meta">200g · Includes 2 Dip Sauces</div>
+          <div class="item-row"><span class="item-name">Brownie Bites</span><span class="item-leader"></span><span class="item-price">Rs 1600</span></div>
+          <div class="item-row"><span class="item-name">Blondie Bites</span><span class="item-leader"></span><span class="item-price">Rs 1600</span></div>
+          <div class="item-row"><span class="item-name">Snowie Bites</span><span class="item-leader"></span><span class="item-price">Rs 1800</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Assorted Baddies</div></div>
+          <div class="ticket-meta">Mix &amp; match flavors</div>
+          <div class="item-row"><span class="item-name">8 pcs · 2 Flavors</span><span class="item-leader"></span><span class="item-price">Rs 2000</span></div>
+          <div class="item-row"><span class="item-name">12 pcs · 3 Flavors</span><span class="item-leader"></span><span class="item-price">Rs 3000</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Assorted Baddie Bites</div></div>
+          <div class="ticket-meta">With dip sauces included</div>
+          <div class="item-row"><span class="item-name">250g · Any 2 + 3 Dips</span><span class="item-leader"></span><span class="item-price">Rs 2200</span></div>
+          <div class="item-row"><span class="item-name">500g · All 3 + 5 Dips</span><span class="item-leader"></span><span class="item-price">Rs 4000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEWY BOMBS -->
+  <section class="menu-section" id="bombs">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Line 03</span>
+        <h2>Chewy Bombs</h2>
+        <p>Dense, molten-centered dessert bombs. Boxed in threes, or go mini and mixed.</p>
+      </div>
+      <div class="tickets-grid">
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Box of 3</div><span class="tag tag-best">Signature</span></div>
+          <div class="ticket-meta">Choose your flavor</div>
+          <div class="item-row"><span class="item-name">Habibi Crunch</span><span class="item-leader"></span><span class="item-price">Rs 2400</span></div>
+          <div class="item-row"><span class="item-name">Velvet Lava</span><span class="item-leader"></span><span class="item-price">Rs 2200</span></div>
+          <div class="item-row"><span class="item-name">Midnight Melt</span><span class="item-leader"></span><span class="item-price">Rs 2000</span></div>
+          <div class="item-row"><span class="item-name">Assorted</span><span class="item-leader"></span><span class="item-price">Rs 2200</span></div>
+        </div>
+        <div class="ticket reveal">
+          <div class="ticket-top"><div class="ticket-title">Assorted Mini Bombs</div></div>
+          <div class="ticket-meta">15 Pieces · Includes Chocolate Dip</div>
+          <div class="item-row"><span class="item-name">Mini Bombs · 15 pcs</span><span class="item-leader"></span><span class="item-price">Rs 2500</span></div>
+        </div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:64px; margin-bottom:24px;">
+        <span class="kicker">5 Signature Dips</span>
+      </div>
+      <div class="dip-bar reveal">
+        <span class="dip-chip"><span class="dot"></span>Lotus</span>
+        <span class="dip-chip"><span class="dot"></span>Pistachio</span>
+        <span class="dip-chip"><span class="dot"></span>Chocolate</span>
+        <span class="dip-chip"><span class="dot"></span>Nutella</span>
+        <span class="dip-chip"><span class="dot"></span>Caramel Butterscotch</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="best-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Most Ordered</span>
+        <h2>Start Here If It's Your First Order</h2>
+        <p>The three picks new customers order most, based on last month's orders.</p>
+      </div>
+      <div class="best-grid">
+        <div class="best-card reveal">
+          <div class="best-icon"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#3D1F0F"/><circle cx="9" cy="9" r="1.6" fill="#C4922E"/><circle cx="16" cy="8" r="1.3" fill="#C4922E"/><circle cx="17" cy="15" r="1.4" fill="#C4922E"/></svg></div>
+          <h3>Pookie Bites 250g</h3>
+          <p>All 3 flavors, 2 dips included — the easiest way to try everything at once.</p>
+          <div class="best-meta"><span class="price">Rs 1800</span><span class="orders">Ordered 900+ times</span></div>
+        </div>
+        <div class="best-card reveal">
+          <div class="best-icon"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="4" y="4" width="18" height="18" rx="4" fill="#C4922E"/></svg></div>
+          <h3>Snowie Baddies (9 pcs)</h3>
+          <p>Our highest-rated bar flavor, sold as a full 9-piece box.</p>
+          <div class="best-meta"><span class="price">Rs 2000</span><span class="orders">Ordered 640+ times</span></div>
+        </div>
+        <div class="best-card reveal">
+          <div class="best-icon"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#6B3419"/><circle cx="10" cy="10" r="1.3" fill="#DDB05C"/><circle cx="16" cy="13" r="1.3" fill="#DDB05C"/><circle cx="12" cy="17" r="1.3" fill="#DDB05C"/></svg></div>
+          <h3>Chewy Bombs · Habibi Crunch</h3>
+          <p>Box of 3, our most-requested flavor from the Chewy Bombs line.</p>
+          <div class="best-meta"><span class="price">Rs 2400</span><span class="orders">Ordered 510+ times</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Ordering</span>
+        <h2>From Message to Doorstep</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step reveal">
+          <div class="how-num">1</div>
+          <h3>Message Us</h3>
+          <p>Send your order on WhatsApp or Instagram DM — no app to download.</p>
+        </div>
+        <div class="how-step reveal">
+          <div class="how-num">2</div>
+          <h3>We Confirm</h3>
+          <p>We confirm your order, flavor picks, and delivery address within minutes.</p>
+        </div>
+        <div class="how-step reveal">
+          <div class="how-num">3</div>
+          <h3>Freshly Packed</h3>
+          <p>Everything is made and packed the same day, never sitting in stock.</p>
+        </div>
+        <div class="how-step reveal">
+          <div class="how-num">4</div>
+          <h3>Delivered</h3>
+          <p>Delivered to your door across 12 cities, average prep time 40 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Customer Love</span>
+        <h2>What People Order Again For</h2>
+      </div>
+      <div class="review-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">The Pookie Bites don't last a day in our house. Ordered three times this month already.</div>
+          <div class="review-who"><span class="review-avatar">Z</span>Zara, Lahore</div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">Snowie Baddies are unreal — dense, not too sweet, and the dip sauces make it better.</div>
+          <div class="review-who"><span class="review-avatar">H</span>Hamza, Karachi</div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">Ordered the Chewy Bombs for a birthday — Habibi Crunch was gone in ten minutes.</div>
+          <div class="review-who"><span class="review-avatar">A</span>Ayesha, Islamabad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER CTA -->
+  <section class="order-cta" id="order">
+    <svg class="drip-divider flip" viewBox="0 0 1200 60" preserveAspectRatio="none" style="position:absolute; top:-44px; left:0;">
+      <path d="M0,0 L1200,0 L1200,20 C1150,20 1140,45 1100,45 C1060,45 1055,15 1015,15 C975,15 965,50 925,50 C885,50 880,10 840,10 C800,10 795,38 755,38 C715,38 710,18 670,18 C630,18 622,48 582,48 C542,48 538,12 498,12 C458,12 452,42 412,42 C372,42 368,20 328,20 C288,20 280,46 240,46 C200,46 196,15 156,15 C116,15 110,40 70,40 C40,40 20,25 0,20 Z"></path>
+    </svg>
+    <div class="wrap">
+      <h2>Made with love.<br>Meant to indulge.</h2>
+      <p>Delivering sweet treats across Pakistan. Message us to place your order — average 40 minute prep time.</p>
+      <div class="order-actions">
+        <a href="#" class="btn btn-primary">Order on WhatsApp</a>
+        <a href="#" class="btn btn-outline">Message on Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-logo">Doughin'</div>
+  <div>How you Doughin'? · Dessert shop delivering across Pakistan</div>
+  <div style="margin-top:10px; opacity:0.6;">Prototype site — built for pitch purposes</div>
+</footer>
+
+<a href="#order" class="float-cta">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.3 7.6 9 7c-.1-.5-.3-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C4 14.8 3.6 13.4 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z"/></svg>
+  Order Now
+</a>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.14 });
+  revealEls.forEach(el => io.observe(el));
+
+  const proofFinal = [
+    "Zara just ordered Pookie Bites 250g · 3 min ago",
+    "Hamza just ordered Snowie Baddies 9pcs · 8 min ago",
+    "Ayesha just ordered Chewy Bombs · Habibi Crunch · 12 min ago",
+    "Bilal just ordered Assorted Pookies · 19 min ago",
+    "Fatima just ordered Blondie Baddie Bites · 24 min ago",
+    "Usman just ordered Mini Chewy Bombs · 31 min ago"
+  ];
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML = [...proofFinal, ...proofFinal].map(t => `<span>🍪 ${t}</span>`).join('');
+</script>
+
+</body>
+</html>
